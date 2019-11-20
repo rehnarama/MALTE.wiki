@@ -11,6 +11,7 @@ communication. Socket.io is event-driven. All custom defined events is
 below
 
 ### file-tree
+Direction: Server → Client
 
 Transmits the file tree of the current workspace root as a JSON object.
 
@@ -38,6 +39,7 @@ Example structure:
 ``` 
 
 ### pty-data
+Direction: Server ↔ Client
 
 The backend emits the `pty-data` event when the output of the terminal 
 changes. The data consist of a `string` which is the direct output of the
@@ -45,3 +47,70 @@ current user shell. Terminal escape codes may occur.
 
 A client can emit the `pty-data` event to write to the input of the current
 user shell. The data type should be `string`. Terminal escape codes may occur.
+
+### refresh-file-tree (not yet implemented)
+Direction: Server ← Client
+
+The client can send this request to request a refresh of the file-tree. The 
+response, if any, will be send over the `file-tree` event.
+
+No data can be sent with this event.
+
+### open-buffer (not yet implemented)
+Direction: Server → Client
+
+The server emits this event when a new buffer has been opened, most likely
+as a request from a previous `join-buffer` event.
+
+This event contains the initial buffer data, as a first step a `string`
+with the contents of the file. (This will later be replaced with the
+current state of a RGA structure)
+
+### join-buffer (not yet implemented)
+Direction: Server ← Client
+
+The client can emit this event to request to open a buffer. The data sent
+should be the full path of the file to load into the buffer, e.g.:
+```json
+{
+  "path": "/tmp/hello-world.c"
+}
+```
+
+If the server currently does not hold the buffer in memory, it will be 
+loaded 
+into memory before being transmitted to the client via the `open-buffer` 
+event.
+
+### leave-buffer (not yet implemented)
+Direction: Server ← Client
+
+The client can emit this event to request to leave the buffer, i.e.
+to not receive any further update about this buffer. The data should contain
+the absolute path of the file open inside the buffer that the client
+want to close, e.g.:
+```json
+{
+  "path": "/tmp/hello-world.c"
+}
+```
+
+### buffer-operation (not yet implemented)
+Direction: Server ↔ Client
+
+Both the server and the client can transmit this event to notify an update to 
+a buffer. The data should contain both the absolut path of the file open
+inside the buffer as well as the operation to apply, i.e.:
+```ts
+{
+  "path": string;
+  "operation": InternalOperation 
+}
+```
+The type definitions for `InternalOperation` is found in 
+[packages/malte-common/src/Operations.ts](https://github.com/rehnarama/MALTE/blob/master/packages/malte-common/src/Operations.ts).
+
+(In the future, `InternalOperation` will be changed to an `RGAOperation`
+to allow for collaborative editing).
+
+
