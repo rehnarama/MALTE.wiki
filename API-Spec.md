@@ -92,9 +92,8 @@ Direction: Server → Client
 The server emits this event when a new buffer has been opened, most likely
 as a request from a previous `join-buffer` event.
 
-This event contains the initial buffer data, as a first step a `string`
-with the contents of the file. (This will later be replaced with the
-current state of a RGA structure)
+This event contains the initial buffer data which will be a serialized version
+of the RGA structure as seen in [packages/rga/src/RGA.ts](https://github.com/rehnarama/MALTE/blob/master/packages/rga/src/RGA.ts).
 
 ### join-buffer (not yet implemented)
 Direction: Server ← Client
@@ -134,13 +133,10 @@ inside the buffer as well as the operation to apply, i.e.:
 ```ts
 {
   "path": string;
-  "operation": InternalOperation 
+  "operation": RGAInsert | RGARemove
 }
 ```
-The type definitions for `InternalOperation` is found in 
-[packages/malte-common/src/Operations.ts](https://github.com/rehnarama/MALTE/blob/master/packages/malte-common/src/Operations.ts).
-
-(In the future, `InternalOperation` will be changed to an `RGAOperation`
-to allow for collaborative editing).
-
+The type definitions for `RGAInsert` and `RGARemove` is found in 
+[packages/rga/src/RGAInsert.ts](https://github.com/rehnarama/MALTE/blob/master/packages/rga/src/RGAInsert.ts) 
+and [packages/rga/src/RGARemove.ts](https://github.com/rehnarama/MALTE/blob/master/packages/rga/src/RGARemove.ts).
 
