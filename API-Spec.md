@@ -1,5 +1,16 @@
 # API Specification
 
+Contents:
+* [HTTP API](#http-api)
+* [WebSocket API](#websocket-api)
+  * [pty-data](#pty-data)
+  * [file-tree](#file-tree)
+  * [refresh-file-tree](#refresh-file-tree)
+  * [open-buffer](#open-buffer)
+  * [join-buffer](#join-buffer)
+  * [leave-buffer](#leave-buffer)
+  * [buffer-operation](#buffer-operation)
+
 ## HTTP API
 
 None so far
@@ -15,6 +26,15 @@ and you can emit events with `socket.emit('event-name', data)`. More
 documentation on socket.io can be found in their 
 [documentation](https://socket.io/docs/).
 
+### pty-data
+Direction: Server ↔ Client
+
+The backend emits the `pty-data` event when the output of the terminal 
+changes. The data consist of a `string` which is the direct output of the
+current user shell. Terminal escape codes may occur.
+
+A client can emit the `pty-data` event to write to the input of the current
+user shell. The data type should be `string`. Terminal escape codes may occur.
 
 ### file-tree
 Direction: Server → Client
@@ -43,16 +63,6 @@ Example structure:
   ]
 }
 ``` 
-
-### pty-data
-Direction: Server ↔ Client
-
-The backend emits the `pty-data` event when the output of the terminal 
-changes. The data consist of a `string` which is the direct output of the
-current user shell. Terminal escape codes may occur.
-
-A client can emit the `pty-data` event to write to the input of the current
-user shell. The data type should be `string`. Terminal escape codes may occur.
 
 ### refresh-file-tree (not yet implemented)
 Direction: Server ← Client
