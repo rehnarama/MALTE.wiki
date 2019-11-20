@@ -25,19 +25,19 @@ Up-to-date type definitions of the structure is found here: [packages/malte-comm
 Example structure:
 ```json
 {
-  name: '9w0kM5',
-  path: '/tmp/9w0kM5',
-  type: 'directory',
-  children: [
-    { name: 'a', path: '/tmp/9w0kM5/a', type: 'file' },
-    { name: 'b', path: '/tmp/9w0kM5/b', type: 'file' },
+  "name": "9w0kM5",
+  "path": "/tmp/9w0kM5",
+  "type": "directory",
+  "children": [
+    { "name": "a", "path": "/tmp/9w0kM5/a", "type": "file" },
+    { "name": "b", "path": "/tmp/9w0kM5/b", "type": "file" },
     {
-      name: 'c',
-      path: '/tmp/9w0kM5/c',
-      type: 'directory',
-      children: [
-        { name: 'd', path: '/tmp/9w0kM5/c/d', type: 'file' },
-        { name: 'e', path: '/tmp/9w0kM5/c/e', type: 'file' },
+      "name": "c",
+      "path": "/tmp/9w0kM5/c",
+      "type": "directory",
+      "children": [
+        { "name": "d", "path": "/tmp/9w0kM5/c/d", "type": "file" },
+        { "name": "e", "path": "/tmp/9w0kM5/c/e", "type": "file" },
       ]
     }
   ]
