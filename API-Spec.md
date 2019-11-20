@@ -4,6 +4,7 @@ Contents:
 * [HTTP API](#http-api)
 * [WebSocket API](#websocket-api)
   * [pty-data](#pty-data)
+  * [resize-pty](#resize-pty)
   * [file-tree](#file-tree)
   * [refresh-file-tree](#refresh-file-tree)
   * [open-buffer](#open-buffer)
@@ -29,12 +30,25 @@ documentation on socket.io can be found in their
 ### pty-data
 Direction: Server ↔ Client
 
-The backend emits the `pty-data` event when the output of the terminal 
+The server emits the `pty-data` event when the output of the terminal 
 changes. The data consist of a `string` which is the direct output of the
 current user shell. Terminal escape codes may occur.
 
 A client can emit the `pty-data` event to write to the input of the current
 user shell. The data type should be `string`. Terminal escape codes may occur.
+
+### resize-pty (not yet implemented)
+Direction: Server ← Client
+
+The client can emit this event to request the underlying pty to resize. The
+data should container both the number of columns and rows of the pty, e.g.:
+```json
+{
+  "cols": 80,
+  "rows": 60
+}
+```
+
 
 ### file-tree
 Direction: Server → Client
