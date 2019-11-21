@@ -78,7 +78,7 @@ Example structure:
 }
 ``` 
 
-### refresh-file-tree (not yet implemented)
+### refresh-file-tree
 Direction: Server ← Client
 
 The client can send this request to request a refresh of the file-tree. The 
