@@ -11,6 +11,7 @@ Contents:
   * [join-buffer](#join-buffer)
   * [leave-buffer](#leave-buffer)
   * [buffer-operation](#buffer-operation)
+  * [user-list](#user-list-not-yet-implemented)
 
 ## HTTP API
 
@@ -140,3 +141,15 @@ The type definitions for `RGAInsert` and `RGARemove` is found in
 [packages/rga/src/RGAInsert.ts](https://github.com/rehnarama/MALTE/blob/master/packages/rga/src/RGAInsert.ts) 
 and [packages/rga/src/RGARemove.ts](https://github.com/rehnarama/MALTE/blob/master/packages/rga/src/RGARemove.ts).
 
+### user-list (not yet implemented)
+Direction: Server → Client
+
+The server an emit this event to notify a client whenever the list of connected users has changed, e.g. if a user joins or disconnects. The data should look like the following
+```ts
+{
+  "users": [
+    "name": string;
+    "avatarUrl": string;
+  ]
+}
+```
