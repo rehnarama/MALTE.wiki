@@ -1,11 +1,13 @@
 # Buffer API Specification
 
 Contents:
-* [WebSocket API]
+* [WebSocket API](#websocket-api)
   * [open-buffer](#open-buffer)
   * [join-buffer](#join-buffer)
   * [leave-buffer](#leave-buffer)
   * [buffer-operation](#buffer-operation)
+
+## WebSocket API
 
 ### open-buffer (not yet implemented)
 Direction: Server → Client

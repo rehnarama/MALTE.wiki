@@ -1,8 +1,8 @@
 # User API Specification
 
 Contents:
-* [HTTP API]
-* [WebSocket API]
+* [HTTP API](#http-api)
+* [WebSocket API](#websocket-api)
   * [user-list](#user-list-not-yet-implemented)
 
 ## HTTP API
@@ -23,6 +23,8 @@ from the GitHub website
 An authenticated user, i.e., a user who has completed the log in with GitHub 
 process by visiting `/oauth/auth` can fetch their current GitHub user data
 by making a `GET` request to this endpoint.
+
+## WebSocket API
 
 ### user-list (not yet implemented)
 Direction: Server → Client

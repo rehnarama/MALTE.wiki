@@ -5,6 +5,8 @@ Contents:
   * [file-tree](#file-tree)
   * [refresh-file-tree](#refresh-file-tree)
 
+## WebSocket API
+
 ### file-tree
 Direction: Server → Client
 

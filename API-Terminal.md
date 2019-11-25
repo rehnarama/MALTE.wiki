@@ -5,6 +5,8 @@ Contents:
   * [pty-data](#pty-data)
   * [resize-pty](#resize-pty)
 
+## WebSocket API
+
 ### pty-data
 Direction: Server ↔ Client
 
