@@ -1,0 +1,42 @@
+# File API Specification
+
+Contents:
+* [WebSocket API](#websocket-api)
+  * [file-tree](#file-tree)
+  * [refresh-file-tree](#refresh-file-tree)
+
+### file-tree
+Direction: Server → Client
+
+Transmits the file tree of the current workspace root as a JSON object.
+
+Up-to-date type definitions of the structure is found here: [packages/malte-common/src/TreeNode.ts](https://github.com/rehnarama/MALTE/blob/master/packages/malte-common/src/TreeNode.ts)
+Example structure:
+```json
+{
+  "name": "9w0kM5",
+  "path": "/tmp/9w0kM5",
+  "type": "directory",
+  "children": [
+    { "name": "a", "path": "/tmp/9w0kM5/a", "type": "file" },
+    { "name": "b", "path": "/tmp/9w0kM5/b", "type": "file" },
+    {
+      "name": "c",
+      "path": "/tmp/9w0kM5/c",
+      "type": "directory",
+      "children": [
+        { "name": "d", "path": "/tmp/9w0kM5/c/d", "type": "file" },
+        { "name": "e", "path": "/tmp/9w0kM5/c/e", "type": "file" },
+      ]
+    }
+  ]
+}
+``` 
+
+### refresh-file-tree
+Direction: Server ← Client
+
+The client can send this request to request a refresh of the file-tree. The 
+response, if any, will be send over the `file-tree` event.
+
+No data can be sent with this event.
