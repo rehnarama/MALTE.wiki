@@ -4,7 +4,7 @@ Contents:
 * [WebSocket API](#websocket-api)
   * [file-tree](#file-tree)
   * [refresh-file-tree](#refresh-file-tree)
-  * []
+  * [file/operation](#file/operation)
 ## WebSocket API
 
 ### file-tree
@@ -51,9 +51,27 @@ The client can send this request to do an operation in the file system. Data mus
 ```json
 {
     "operation": OP,
-    "path": PATH,
-    "filename": FILENAME (Optional)
+    "dir": PATH,
+    "name": FILENAME
 }
 ```
 
-where `operation` is one of the following: `mkdir`, `rm`, `touch`, `mv`. `path` is always required, and filename is required when dealing with a specific file. 
+where `operation` is one of the following: `mkdir`, `rm`, `touch`, `mv`. all keys are always required.
+
+Examples:
+
+```json
+{
+    "operation": Operation.touch,
+    "dir": "/home/ubuntu/workspace",
+    "name": "hello_world.c"
+}
+```
+
+```json
+{
+    "operation": Operation.mkdir,
+    "dir": "/home/ubuntu/workspace",
+    "name": "my_new_folder"
+}
+```
