@@ -3,7 +3,7 @@
 Contents:
 * [WebSocket API](#websocket-api)
   * [pty-data](#pty-data)
-  * [resize-pty](#resize-pty)
+  * [pty-resize](#pty-resize)
 
 ## WebSocket API
 
@@ -17,7 +17,7 @@ current user shell. Terminal escape codes may occur.
 A client can emit the `pty-data` event to write to the input of the current
 user shell. The data type should be `string`. Terminal escape codes may occur.
 
-### resize-pty
+### pty-resize
 Direction: Server ← Client
 
 The client can emit this event to request the underlying pty to resize. The
