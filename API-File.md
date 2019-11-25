@@ -75,3 +75,5 @@ Examples:
     "name": "my_new_folder"
 }
 ```
+
+Note: `Operation` is implemented as an enumerate type, therefore its acutal value will be an integer, but that's not something the developer have to think about as long they use the shared type defined in `malte-common`.
