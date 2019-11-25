@@ -4,7 +4,7 @@ Contents:
 * [WebSocket API](#websocket-api)
   * [file-tree](#file-tree)
   * [refresh-file-tree](#refresh-file-tree)
-
+  * []
 ## WebSocket API
 
 ### file-tree
@@ -42,3 +42,18 @@ The client can send this request to request a refresh of the file-tree. The
 response, if any, will be send over the `file-tree` event.
 
 No data can be sent with this event.
+
+### file/operation
+Direction: Server ← Client
+
+The client can send this request to do an operation in the file system. Data must be sent with this event specifying the operation.
+
+```json
+{
+    "operation": OP,
+    "path": PATH,
+    "filename": FILENAME (Optional)
+}
+```
+
+where `operation` is one of the following: `mkdir`, `rm`, `touch`, `mv`. `path` is always required, and filename is required when dealing with a specific file. 
