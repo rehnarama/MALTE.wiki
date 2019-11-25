@@ -56,7 +56,7 @@ The client can send this request to do an operation in the file system. Data mus
 }
 ```
 
-where `operation` is one of the following: `mkdir`, `rm`, `touch`, `mv`. all keys are always required.
+where `OP` is one of the following: `mkdir`, `rm`, `touch`, `mv`. all keys are always required.
 
 Examples:
 
