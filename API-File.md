@@ -56,24 +56,25 @@ The client can send this request to do an operation in the file system. Data mus
 }
 ```
 
-where `OP` is one of the following: `mkdir`, `rm`, `touch`, `mv`. all keys are always required.
+where `OP` is one of the following: `mkdir`, `rm`, `touch`, `mv`. all keys are always required, except when specifying the root directory one can ommit the `dir` key.
 
 Examples:
 
 ```json
 {
     "operation": Operation.touch,
-    "dir": "/home/ubuntu/workspace",
     "name": "hello_world.c"
 }
 ```
+Creates `hello_world.c` in the root folder of the workspace. If root directory, one may ommit the `dir` key.
 
 ```json
 {
     "operation": Operation.mkdir,
-    "dir": "/home/ubuntu/workspace",
+    "dir": "/existing_cool_folder/cool_sub_folder",
     "name": "my_new_folder"
 }
 ```
+Creates `my_new_folder` in e.g. `/home/ubuntu/workspace/existing_cool_folder/cool_sub_folder`
 
 Note: `Operation` is implemented as an enumerate type, therefore its acutal value will be an integer, but that's not something the developer have to think about as long they use the shared type defined in `malte-common`.
