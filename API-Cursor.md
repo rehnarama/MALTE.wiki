@@ -25,9 +25,9 @@ Direction: Server → Client
 Sent from server to the client to notify about new cursor movements
 
 ```typescript
-[{
+Array<{
   path: string;
   id: RGAIdentifier;
   userId: string;
-}]
+}>
 ```
