@@ -3,6 +3,7 @@
 Contents:
 * [WebSocket API](#websocket-api)
   * [connection/auth](#connectionauth)
+  * [connection/auth-fail](#connectionauth-fail)
   * [connection/auth-confirm](#connectionauth-confirm)
 
 ## HTTP API
@@ -33,7 +34,7 @@ Direction: Server ← Client
 Client requests to authenticate this WebSocket connection. Data should be of type `string` and should contain the user id that resides in the `userId` cookie after authentication. See [HTTP API](#http-api).
 
 
-### connection/auth-failed
+### connection/auth-fail
 Direction: Server → Client
 
 The server sends this acknowledgement to the client once the WebSocket connection has failed to be authenticated after a `connection/auth` event.
