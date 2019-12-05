@@ -47,3 +47,10 @@ Direction: Server → Client
 The server sends this acknowledgement to the client once the WebSocket connection has successfully been authenticated after a `connection/auth` event.
 
 No data is sent with this event.
+
+### connection/signout
+Direction: Client → Server then Server → Client
+
+The server sends request to be signed out. Server responds with informing client that it has now been signed out on the same event.
+
+No data is sent with this event.
