@@ -51,6 +51,4 @@ No data is sent with this event.
 ### connection/signout
 Direction: Client → Server then Server → Client
 
-The server sends request to be signed out. Server responds with informing client that it has now been signed out on the same event.
-
-No data is sent with this event.
+The server sends request to be signed out with the userId. Server responds with informing client that it has now been signed out on the same event.
