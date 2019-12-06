@@ -2,10 +2,10 @@
 
 Contents:
 * [WebSocket API](#websocket-api)
-  * [open-buffer](#open-buffer)
-  * [join-buffer](#join-buffer)
-  * [leave-buffer](#leave-buffer)
-  * [buffer-operation](#buffer-operation)
+  * [buffer/open](#buffer-open)
+  * [buffer/join](#buffer-join)
+  * [buffer/leave](#buffer/leave)
+  * [buffer/operation](#buffer/operation)
 
 ## WebSocket API
 
