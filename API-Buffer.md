@@ -9,7 +9,7 @@ Contents:
 
 ## WebSocket API
 
-### open-buffer
+### buffer/open
 Direction: Server → Client
 
 The server emits this event when a new buffer has been opened, most likely
@@ -18,7 +18,7 @@ as a request from a previous `join-buffer` event.
 This event contains the initial buffer data which will be a serialized version
 of the RGA structure as seen in [packages/rga/src/RGA.ts](https://github.com/rehnarama/MALTE/blob/master/packages/rga/src/RGA.ts).
 
-### join-buffer
+### buffer/join
 Direction: Server ← Client
 
 The client can emit this event to request to open a buffer. The data sent
@@ -34,7 +34,7 @@ loaded
 into memory before being transmitted to the client via the `open-buffer` 
 event.
 
-### leave-buffer
+### buffer/leave
 Direction: Server ← Client
 
 The client can emit this event to request to leave the buffer, i.e.
@@ -47,7 +47,7 @@ want to close, e.g.:
 }
 ```
 
-### buffer-operation
+### buffer/operation
 Direction: Server ↔ Client
 
 Both the server and the client can transmit this event to notify an update to 
