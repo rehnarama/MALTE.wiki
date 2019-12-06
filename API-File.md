@@ -2,12 +2,12 @@
 
 Contents:
 * [WebSocket API](#websocket-api)
-  * [file-tree](#file-tree)
-  * [refresh-file-tree](#refresh-file-tree)
+  * [file/tree](#file/tree)
+  * [file/tree-refresh](#file/tree-refresh)
   * [file/operation](#file/operation)
 ## WebSocket API
 
-### file-tree
+### file/tree
 Direction: Server → Client
 
 Transmits the file tree of the current workspace root as a JSON object.
@@ -35,7 +35,7 @@ Example structure:
 }
 ``` 
 
-### refresh-file-tree
+### file/tree-refresh
 Direction: Server ← Client
 
 The client can send this request to request a refresh of the file-tree. The 
