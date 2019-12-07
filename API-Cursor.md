@@ -28,6 +28,7 @@ Sent from server to the client to notify about new cursor movements
 Array<{
   path: string;
   id: RGAIdentifier;
-  userId: string;
+  socketId: string;
+  login: string;
 }>
 ```
