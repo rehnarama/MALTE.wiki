@@ -1,5 +1,3 @@
-"# Buffer API Specification
-
 Contents:
 * [WebSocket API](#websocket-api)
   * [cursor/move](#cursormove)
