@@ -8,10 +8,10 @@ Contents:
 
 ## WebSocket API
 
-### authentication/add
+### authorized/add
+
 Direction: Server ← Client
 
-### authorized/add
 The Client emits to the server that a user is to be added to the pre-approved list.
 ```ts
 {
