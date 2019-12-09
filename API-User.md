@@ -3,7 +3,7 @@
 Contents:
 * [HTTP API](#http-api)
 * [WebSocket API](#websocket-api)
-  * [user-list](#user-list-not-yet-implemented)
+  * [user/list](#userlist)
 
 
 ## WebSocket API
