@@ -2,6 +2,9 @@
 
 Contents:
 * [WebSocket API](#websocket-api)
+  * [authentication/add](#authentication/add)
+  * [authentication/remove](#authentication/remove)
+  * [authentication/refresh](#authentication/refresh)
 
 ## WebSocket API
 
@@ -27,7 +30,7 @@ The Client emits to the server that a user is to be removed from the pre-approve
 }
 ```
 
-### authorized/fetch
+### authorized/refresh
 
 Direction: Server → Client
 
