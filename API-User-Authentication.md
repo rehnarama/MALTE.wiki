@@ -30,7 +30,7 @@ The Client emits to the server that a user is to be removed from the pre-approve
 }
 ```
 
-### authorized/refresh
+### authorized/list
 
 Direction: Server → Client
 
@@ -42,4 +42,6 @@ The Server emits to all the clients a list of pre-approved users
   ]
 }
 ```
+
+### authorized/list/refresh (optional?)
 
