@@ -43,5 +43,9 @@ The Server emits to all the clients a list of pre-approved users
 }
 ```
 
-### authorized/list/refresh (optional?)
+### authorized/refresh (optional?)
 
+Direction: Server ← Client
+
+The Client requests the pre-approved list when modal opens in UI
+The server then answers
