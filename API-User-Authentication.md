@@ -1,4 +1,4 @@
-# User API Specification (WIP)
+# User API Specification
 
 Contents:
 * [WebSocket API](#websocket-api)
@@ -34,7 +34,7 @@ The Client emits to the server that a user is to be removed from the pre-approve
 
 Direction: Server → Client
 
-The Server emits to all the clients a list of pre-approved users
+The Server emits a list of pre-approved users to all the clients
 ```ts
 {
   "users" : [
@@ -43,9 +43,9 @@ The Server emits to all the clients a list of pre-approved users
 }
 ```
 
-### authorized/refresh (optional?)
+### authorized/refresh
 
 Direction: Server ← Client
 
-The Client requests the pre-approved list when modal opens in UI
-The server then answers
+The Client requests the pre-approved user list after rendering the UI
+The server then answers with an "authorized/list" reply to the requesting socket.
