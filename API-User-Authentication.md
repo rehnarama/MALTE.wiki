@@ -47,5 +47,5 @@ The Server emits a list of pre-approved users, this is an event that should occu
 
 Direction: Server ← Client
 
-The Client requests the pre-approved user list after rendering the UI
+The Client requests the pre-approved user list after rendering the UI.
 The server then answers with an "authorized/list" reply to the requesting socket.
