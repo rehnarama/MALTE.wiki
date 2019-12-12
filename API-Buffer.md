@@ -1,4 +1,4 @@
-## Buffer (WebSocket API)
+## buffer (WebSocket API)
 
 ### buffer/open
 Direction: Server `->` Client
