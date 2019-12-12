@@ -4,6 +4,7 @@ Contents:
 * [WebSocket API](#websocket-api)
   * [authorized/add](#authorized/add)
   * [authorized/remove](#authorized/remove)
+  * [authorized/list](#authorized/list)
   * [authorized/refresh](#authorized/refresh)
 
 ## WebSocket API
