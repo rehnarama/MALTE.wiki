@@ -1,14 +1,7 @@
-# File API Specification
-
-Contents:
-* [WebSocket API](#websocket-api)
-  * [file/tree](#file/tree)
-  * [file/tree-refresh](#file/tree-refresh)
-  * [file/operation](#file/operation)
-## WebSocket API
+## file (WebSocket API)
 
 ### file/tree
-Direction: Server → Client
+Direction: Server `->` Client
 
 Transmits the file tree of the current workspace root as a JSON object.
 
@@ -36,7 +29,7 @@ Example structure:
 ``` 
 
 ### file/tree-refresh
-Direction: Server ← Client
+Direction: Server `<-` Client
 
 The client can send this request to request a refresh of the file-tree. The 
 response, if any, will be send over the `file-tree` event.
@@ -44,7 +37,7 @@ response, if any, will be send over the `file-tree` event.
 No data can be sent with this event.
 
 ### file/operation
-Direction: Server ← Client
+Direction: Server `<-` Client
 
 The client can send this request to do an operation in the file system. Data must be sent with this event specifying the operation.
 

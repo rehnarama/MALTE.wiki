@@ -1,12 +1,7 @@
-Contents:
-* [WebSocket API](#websocket-api)
-  * [cursor/move](#cursormove)
-  * [cursor/list](#cursorlist)
-
-## WebSocket API
+## cursor (WebSocket API)
 
 ### cursor/move
-Direction: Server ← Client
+Direction: Server `<-` Client
 
 Sent from client to the server to notify about a new cursor update. Data should be on the following form:
 
@@ -18,7 +13,7 @@ Sent from client to the server to notify about a new cursor update. Data should 
 ```
 
 ### cursor/list
-Direction: Server → Client
+Direction: Server `->` Client
 
 Sent from server to the client to notify about new cursor movements
 

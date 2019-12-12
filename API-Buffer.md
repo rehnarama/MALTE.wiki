@@ -1,16 +1,7 @@
-# Buffer API Specification
-
-Contents:
-* [WebSocket API](#websocket-api)
-  * [buffer/open](#buffer-open)
-  * [buffer/join](#buffer-join)
-  * [buffer/leave](#buffer/leave)
-  * [buffer/operation](#buffer/operation)
-
-## WebSocket API
+## Buffer (WebSocket API)
 
 ### buffer/open
-Direction: Server → Client
+Direction: Server `->` Client
 
 The server emits this event when a new buffer has been opened, most likely
 as a request from a previous `join-buffer` event.
@@ -19,7 +10,7 @@ This event contains the initial buffer data which will be a serialized version
 of the RGA structure as seen in [packages/rga/src/RGA.ts](https://github.com/rehnarama/MALTE/blob/master/packages/rga/src/RGA.ts).
 
 ### buffer/join
-Direction: Server ← Client
+Direction: Server `<-` Client
 
 The client can emit this event to request to open a buffer. The data sent
 should be the full path of the file to load into the buffer, e.g.:
@@ -35,7 +26,7 @@ into memory before being transmitted to the client via the `open-buffer`
 event.
 
 ### buffer/leave
-Direction: Server ← Client
+Direction: Server `<-` Client
 
 The client can emit this event to request to leave the buffer, i.e.
 to not receive any further update about this buffer. The data should contain
@@ -48,7 +39,7 @@ want to close, e.g.:
 ```
 
 ### buffer/operation
-Direction: Server ↔ Client
+Direction: Server `<->` Client
 
 Both the server and the client can transmit this event to notify an update to 
 a buffer. The data should contain both the absolut path of the file open
