@@ -38,9 +38,7 @@ Direction: Server → Client
 The Server emits a list of pre-approved users, this is an event that should occur every time the collection of pre-approved users is updated or upon request from the client. The data emitted has the form of:
 ```ts
 {
-  "users" : [
-      "login": string;
-  ]
+  ["login": string;]
 }
 ```
 
