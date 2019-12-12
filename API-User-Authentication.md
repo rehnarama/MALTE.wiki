@@ -2,9 +2,9 @@
 
 Contents:
 * [WebSocket API](#websocket-api)
-  * [authentication/add](#authentication/add)
-  * [authentication/remove](#authentication/remove)
-  * [authentication/refresh](#authentication/refresh)
+  * [authorized/add](#authorized/add)
+  * [authorized/remove](#authorized/remove)
+  * [authorized/refresh](#authorized/refresh)
 
 ## WebSocket API
 
