@@ -40,3 +40,9 @@ Direction: Server `<-` Client
 
 The Client requests the pre-approved user list after rendering the UI.
 The server then answers with an "authorized/list" reply to the requesting socket.
+
+### authorized/removed
+
+Direction: Client `<-` Server
+
+The server informs the client that it have been removed from the approved list of users. Client should disconnect.
